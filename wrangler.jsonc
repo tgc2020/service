@@ -10,7 +10,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "service",
+      "database_name": "teknik-servis-db",
       "database_id": "ba44214f-eaa0-4640-95ea-3b4ff78deef0"
     }
   ]
