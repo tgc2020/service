@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elektrofoni Teknik Servis — Servis Yönetim Sistemi</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-dark: #132744;
+      --navy-light: #27497a;
+      --sidebar-bg: #263238;
+      --sidebar-hover: #324148;
+      --sidebar-active: #1976d2;
+      --primary: #1976d2;
+      --primary-hover: #1565c0;
+      --success: #2e7d32;
+      --success-bg: #e8f5e9;
+      --warning: #ef6c00;
+      --warning-bg: #fff3e0;
+      --danger: #c62828;
+      --danger-bg: #ffebee;
+      --info: #0277bd;
+      --info-bg: #e1f5fe;
+      --purple: #6a1b9a;
+      --purple-bg: #f3e5f5;
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --border: #d5dce4;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #0ea5e9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 17px;
+      color: #fff;
+    }
+    .brand small {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      color: #cbd5e1;
+      letter-spacing: 0.5px;
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+    }
+    .nav-tab {
+      color: #e2e8f0;
+      background: transparent;
+      border: none;
+      height: 100%;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.15s;
+    }
+    .nav-tab:hover { background: var(--navy-light); color: #fff; }
+    .nav-tab.active {
+      background: var(--navy-dark);
+      color: #fff;
+      border-bottom-color: #38bdf8;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .db-badge {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .db-badge.err {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .lang-btn:hover { background: rgba(255,255,255,0.25); }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 50px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 245px;
+      background: var(--sidebar-bg);
+      color: #eceff1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+      border-inline-end: 1px solid #1c2529;
+    }
+    .sidebar-top { padding: 12px; }
+    .btn-new-ticket {
+      width: 100%;
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+      margin-bottom: 12px;
+    }
+    .btn-new-ticket:hover { background: #1b5e20; }
+    .sidebar-section-title {
+      background: var(--sidebar-active);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .status-tree { list-style: none; }
+    .status-item {
+      padding: 7px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #cfd8dc;
+      font-size: 12px;
+      margin-bottom: 2px;
+      transition: background 0.12s;
+    }
+    .status-item:hover { background: var(--sidebar-hover); color: #fff; }
+    .status-item.active {
+      background: rgba(25, 118, 210, 0.35);
+      color: #fff;
+      font-weight: 700;
+      border-inline-start: 3px solid #38bdf8;
+    }
+    .status-count {
+      background: rgba(255,255,255,0.14);
+      padding: 1px 7px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* User Box at bottom of sidebar */
+    .user-panel {
+      background: #1e272c;
+      padding: 12px;
+      border-top: 1px solid #37474f;
+      font-size: 12px;
+    }
+    .user-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #0284c7;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+    .user-meta-row {
+      display: flex;
+      justify-content: space-between;
+      color: #b0bec5;
+      padding: 3px 0;
+      border-bottom: 1px dashed #37474f;
+      font-size: 11px;
+    }
+    .user-meta-row strong { color: #eceff1; }
+    .user-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .user-actions button {
+      flex: 1;
+      padding: 6px;
+      border-radius: 4px;
+      border: 1px solid #455a64;
+      background: #263238;
+      color: #eceff1;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .user-actions button:hover { background: #37474f; }
+    .user-actions button.logout-btn { border-color: #b71c1c; color: #ffcdd2; }
+    .user-actions button.logout-btn:hover { background: #b71c1c; color: #fff; }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    .alert-banner {
+      background: #fef2f2;
+      border: 1px solid #f87171;
+      color: #991b1b;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      display: none;
+      font-weight: 600;
+    }
+
+    /* Filter Box */
+    .filter-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr 0.9fr;
+      gap: 12px;
+    }
+    @media (max-width: 1100px) {
+      .filter-grid { grid-template-columns: 1fr 1fr; }
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; }
+    }
+    .form-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .form-row label {
+      width: 78px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .form-row input, .form-row select {
+      flex: 1;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 12px;
+      background: #fff;
+    }
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .radio-group label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .date-pair {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .date-pair input {
+      flex: 1;
+      padding: 5px 6px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .filter-btns { display: flex; gap: 6px; }
+    .quick-checks {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 6px 8px;
+      background: #f8fafc;
+      max-height: 125px;
+      overflow-y: auto;
+    }
+    .quick-checks label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 2px 0;
+      cursor: pointer;
+    }
+
+    /* Buttons & Toolbar */
+    .btn {
+      padding: 6px 11px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.12s;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #1b5e20; }
+    .btn-danger { background: #fff; color: var(--danger); border-color: #ef9a9a; }
+    .btn-danger:hover { background: var(--danger-bg); }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px 6px 0 0;
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      border-bottom: none;
+    }
+    .toolbar-sep {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+
+    /* Data Table */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0 0 6px 6px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    thead th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      text-align: start;
+      padding: 9px 8px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody tr {
+      border-bottom: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    tbody tr:hover { background: #f0f9ff; }
+    tbody tr.selected { background: #dbeafe !important; }
+    tbody td {
+      padding: 8px;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill-green { background: var(--success-bg); color: var(--success); border: 1px solid #a5d6a7; }
+    .pill-red { background: var(--danger-bg); color: var(--danger); border: 1px solid #ef9a9a; }
+    .pill-orange { background: var(--warning-bg); color: var(--warning); border: 1px solid #ffcc80; }
+    .pill-blue { background: var(--info-bg); color: var(--info); border: 1px solid #81d4fa; }
+    .pill-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid #ce93d8; }
+    .pill-gray { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    .modal-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-footer {
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-weight: 600; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+
+    /* Login Overlay */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .login-box {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+    }
+    .login-title {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .login-title h2 { color: var(--navy); font-size: 20px; }
+    .login-title p { color: var(--muted); font-size: 12px; }
+    .quick-accounts {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .quick-acc-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    /* Reports & Settings Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: 1fr 1fr; } }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+    }
+    .kpi-card .kpi-label { color: var(--muted); font-size: 11px; font-weight: 700; }
+    .kpi-card .kpi-val { font-size: 22px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+
+    /* Audit Log Box */
+    .log-list {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 11px;
+    }
+    .log-entry {
+      padding: 5px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .log-entry:last-child { border-bottom: none; }
+
+    /* Print Document Styling */
+    .print-sheet {
+      border: 1px solid #333;
+      padding: 20px;
+      background: #fff;
+      color: #000;
+      font-family: Arial, sans-serif;
+    }
+    .barcode-box {
+      font-family: "Courier New", monospace;
+      letter-spacing: 3px;
+      font-weight: 900;
+      font-size: 18px;
+      border: 2px solid #000;
+      padding: 4px 10px;
+      display: inline-block;
+      margin: 4px 0;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-box">
+      <div class="login-title">
+        <div class="brand-icon" style="margin: 0 auto 8px; width: 44px; height: 44px; font-size: 22px;">e</div>
+        <h2 id="loginCompanyTitle">Elektrofoni Teknik Servis</h2>
+        <p data-i18n="loginSub">Cloudflare D1 Merkezi Servis Yönetim Paneli</p>
+      </div>
+      <div id="loginError" style="display:none; background:#fee2e2; color:#991b1b; padding:8px; border-radius:4px; margin-bottom:10px; font-size:12px;"></div>
+      <div class="field">
+        <label data-i18n="username">Kullanıcı Adı</label>
+        <input type="text" id="loginUser" value="bilgisayar" />
+      </div>
+      <div class="field">
+        <label data-i18n="password">Şifre</label>
+        <input type="password" id="loginPass" value="1234" />
+      </div>
+      <button class="btn btn-primary" style="width:100%; justify-content:center; padding:9px;" onclick="handleLogin()" data-i18n="loginBtn">Giriş Yap</button>
+      <div class="quick-accounts">
+        <div data-i18n="quickAccounts">Hızlı Personel Girişi (Şifre: 1234):</div>
+        <div class="quick-acc-btns">
+          <button class="btn btn-outline" style="padding:3px 7px; font-size:11px;" onclick="quickFill('bilgisayar')">bilgisayar (Kargo)</button>
+          <button class="btn btn-outline" style="padding:3px 7px; font-size:11px;" onclick="quickFill('admin')">admin (Yönetici)</button>
+          <button class="btn btn-outline" style="padding:3px 7px; font-size:11px;" onclick="quickFill('ikna1')">ikna1 (İkna Birimi)</button>
+          <button class="btn btn-outline" style="padding:3px 7px; font-size:11px;" onclick="quickFill('teknik1')">teknik1 (Teknisyen)</button>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:12px;">
+        <button class="btn btn-outline" style="font-size:11px;" onclick="toggleLang()">TR / العربية</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">e</div>
+      <div>
+        <span id="headerCompanyName">Elektrofoni</span>
+        <small>TEKNİK SERVİS & D1 CLOUD</small>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="servis" onclick="switchTab('servis')" data-i18n="navServis">Servis</button>
+      <button class="nav-tab" data-tab="raporlar" onclick="switchTab('raporlar')" data-i18n="navRaporlar">Raporlar</button>
+      <button class="nav-tab" data-tab="ayarlar" onclick="switchTab('ayarlar')" data-i18n="navAyarlar">Ayarlar</button>
+      <button class="nav-tab" data-tab="hakkinda" onclick="switchTab('hakkinda')" data-i18n="navHakkinda">Hakkında</button>
+    </nav>
+    <div class="topbar-right">
+      <span id="dbBadge" class="db-badge">● D1 Bağlı</span>
+      <button class="lang-btn" onclick="toggleLang()" id="langToggleBtn">العربية / TR</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <button class="btn-new-ticket" onclick="openTicketModal(null)">
+          <span>+</span> <span data-i18n="newTicket">Yeni Servis Kaydı</span>
+        </button>
+
+        <div class="sidebar-section-title">
+          <span data-i18n="serviceRecords">Servis Kayıtları</span>
+          <span id="totalBadge" class="status-count">0</span>
+        </div>
+
+        <ul class="status-tree" id="statusTree"></ul>
+      </div>
+
+      <div class="user-panel">
+        <div class="user-header">
+          <div class="avatar" id="userAvatar">BB</div>
+          <div>
+            <div style="font-weight:700; color:#fff;" id="userFullName">bilgisayar birimi</div>
+            <div style="color:#94a3b8; font-size:11px;" id="userDept">bilgisayar</div>
+          </div>
+        </div>
+        <div class="user-meta-row"><span data-i18n="branch">Şube</span><strong id="userBranch">Merkez</strong></div>
+        <div class="user-meta-row"><span data-i18n="role">Yetki Rolü</span><strong id="userRole">Kargo birimi</strong></div>
+        <div class="user-actions">
+          <button onclick="openPasswordModal()" data-i18n="changePass">Şifre Değiştir</button>
+          <button class="logout-btn" onclick="handleLogout()" data-i18n="logout">Çıkış Yap</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <div id="dbAlertBanner" class="alert-banner"></div>
+
+      <!-- TAB 1: SERVIS -->
+      <section id="tab-servis">
+        <!-- 4-Column Filter Panel -->
+        <div class="filter-card">
+          <div class="filter-grid">
+            <div>
+              <div class="radio-group">
+                <label><input type="radio" name="dateType" value="kayit" checked /> <span data-i18n="byRegDate">Kayıt Tarihine Göre</span></label>
+                <label><input type="radio" name="dateType" value="teslim" /> <span data-i18n="byPlanDate">Planlanan Teslim Tarihine Göre</span></label>
+              </div>
+              <div class="date-pair">
+                <input type="date" id="fDateFrom" />
+                <input type="date" id="fDateTo" />
+              </div>
+              <div class="filter-btns">
+                <button class="btn btn-primary" onclick="applyFilters()">🔍 <span data-i18n="search">Ara</span></button>
+                <button class="btn btn-outline" onclick="clearFilters()">✖ <span data-i18n="clear">Temizle</span></button>
+              </div>
+            </div>
+
+            <div>
+              <div class="form-row"><label data-i18n="group">Grup</label>
+                <select id="fGrup">
+                  <option value="">Tümü / الكل</option>
+                  <option value="Bilgisayar">Bilgisayar</option>
+                  <option value="Telefon">Telefon</option>
+                  <option value="Tablet">Tablet</option>
+                  <option value="Yazıcı">Yazıcı</option>
+                  <option value="Diğer">Diğer</option>
+                </select>
+              </div>
+              <div class="form-row"><label data-i18n="productName">Ürün Adı</label><input type="text" id="fUrun" placeholder="MONSTER, LENOVO..." /></div>
+              <div class="form-row"><label data-i18n="description">Açıklama</label><input type="text" id="fAciklama" /></div>
+              <div class="form-row"><label data-i18n="address">Adres</label><input type="text" id="fAdres" placeholder="Sakarya, İstanbul..." /></div>
+            </div>
+
+            <div>
+              <div class="form-row"><label data-i18n="customer">Unvan</label><input type="text" id="fUnvan" /></div>
+              <div class="form-row"><label data-i18n="authorized">Yetkili</label><input type="text" id="fYetkili" /></div>
+              <div class="form-row"><label data-i18n="serialNo">Seri No</label><input type="text" id="fSeri" /></div>
+              <div class="form-row"><label data-i18n="trackingNo">Takip No</label><input type="text" id="fTakip" placeholder="112206" /></div>
+            </div>
+
+            <div>
+              <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:4px;" data-i18n="unitFilter">Birim / Durum Seçimi</div>
+              <div class="quick-checks" id="quickStatusChecks"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="toolbar">
+          <button class="btn btn-primary" onclick="openTicketModal(null)">➕ <span data-i18n="addService">Servis Ekle</span></button>
+          <button class="btn btn-outline" id="btnEdit" disabled onclick="editSelectedTicket()">✏️ <span data-i18n="editService">Düzenle / Detay</span></button>
+          <button class="btn btn-outline" id="btnInvoice" disabled onclick="openPrintDoc('invoice')">🧾 <span data-i18n="showInvoice">Fatura Göster</span></button>
+          <button class="btn btn-danger" id="btnDelete" disabled onclick="deleteSelectedTicket()">🗑️ <span data-i18n="deleteService">Servis Sil</span></button>
+          <div class="toolbar-sep"></div>
+          <button class="btn btn-outline" id="btnCargo" disabled onclick="openPrintDoc('cargo')">📦 <span data-i18n="cargoSlip">Kargo Fişi</span></button>
+          <button class="btn btn-outline" id="btnReport" disabled onclick="openPrintDoc('report')">📋 <span data-i18n="serviceReport">Servis Rapor</span></button>
+          <button class="btn btn-outline" id="btnDelivery" disabled onclick="openPrintDoc('delivery')">✍️ <span data-i18n="deliveryForm">Teslim Formu</span></button>
+          <button class="btn btn-outline" id="btnRequest" disabled onclick="openPrintDoc('request')">📄 <span data-i18n="requestForm">Talep Formu</span></button>
+          <button class="btn btn-outline" id="btnLabel" disabled onclick="openPrintDoc('label')">🏷️ <span data-i18n="printLabel">Etiket Yazdır</span></button>
+          <div class="toolbar-sep"></div>
+          <button class="btn btn-outline" onclick="loadTickets()">🔄 <span data-i18n="refresh">Yenile</span></button>
+          <button class="btn btn-outline" onclick="exportCSV()">📥 CSV</button>
+        </div>
+
+        <!-- Tickets Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colTakip">Takip No</th>
+                <th data-i18n="colTarih">Tarih</th>
+                <th data-i18n="colBizde">Bizde Kalan</th>
+                <th data-i18n="colUnvan">Unvan</th>
+                <th data-i18n="colYetkili">Yetkili</th>
+                <th data-i18n="colUrun">Ürün / Araç</th>
+                <th data-i18n="colSeri">Seri No</th>
+                <th data-i18n="colGrup">Grubu</th>
+                <th data-i18n="colPlanlanan">Planlanan Teslim Tarihi</th>
+                <th data-i18n="colTeslimDurumu">Teslim Durumu</th>
+                <th data-i18n="colTutar">Tutar</th>
+                <th data-i18n="colDurum">Durum</th>
+              </tr>
+            </thead>
+            <tbody id="ticketsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: RAPORLAR -->
+      <section id="tab-raporlar" style="display:none;">
+        <div class="kpi-grid" id="reportKpis"></div>
+        <div class="grid-2">
+          <div class="filter-card">
+            <h3 style="margin-bottom:10px; color:var(--navy);" data-i18n="repByStatus">Durum / Birim Bazlı Dağılım</h3>
+            <div id="repStatusBreakdown"></div>
+          </div>
+          <div class="filter-card">
+            <h3 style="margin-bottom:10px; color:var(--navy);" data-i18n="repByBrand">Marka & Ürün Bazlı Dağılım</h3>
+            <div id="repBrandBreakdown"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: AYARLAR -->
+      <section id="tab-ayarlar" style="display:none;">
+        <div class="grid-2">
+          <div class="filter-card">
+            <h3 style="margin-bottom:12px; color:var(--navy);" data-i18n="companySettings">Firma & Fatura Bilgileri</h3>
+            <div class="field"><label data-i18n="companyName">Firma Adı</label><input type="text" id="setCompanyName" /></div>
+            <div class="field"><label data-i18n="phone">Telefon</label><input type="text" id="setCompanyPhone" /></div>
+            <div class="field"><label data-i18n="address">Adres</label><input type="text" id="setCompanyAddress" /></div>
+            <div class="grid-2">
+              <div class="field"><label data-i18n="taxOffice">Vergi Dairesi</label><input type="text" id="setTaxOffice" /></div>
+              <div class="field"><label data-i18n="taxNumber">Vergi No</label><input type="text" id="setTaxNumber" /></div>
+            </div>
+            <button class="btn btn-success" onclick="saveSettings()" data-i18n="saveSettings">Ayarları D1'e Kaydet</button>
+          </div>
+
+          <div class="filter-card">
+            <h3 style="margin-bottom:12px; color:var(--navy);" data-i18n="staffManagement">Personel & Yetki Yönetimi</h3>
+            <div class="grid-2">
+              <div class="field"><label data-i18n="username">Kullanıcı Adı</label><input type="text" id="newStaffUser" placeholder="teknik2" /></div>
+              <div class="field"><label data-i18n="password">Şifre</label><input type="text" id="newStaffPass" value="1234" /></div>
+            </div>
+            <div class="grid-3">
+              <div class="field"><label data-i18n="fullName">Ad Soyad / Birim</label><input type="text" id="newStaffName" placeholder="Teknik Uzman" /></div>
+              <div class="field"><label data-i18n="branch">Şube</label><input type="text" id="newStaffBranch" value="Merkez" /></div>
+              <div class="field"><label data-i18n="role">Yetki Rolü</label>
+                <select id="newStaffRole">
+                  <option value="Teknik Servis">Teknik Servis</option>
+                  <option value="İkna Birimi">İkna Birimi</option>
+                  <option value="Kargo birimi">Kargo birimi</option>
+                  <option value="Admin">Admin</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="createStaffUser()" data-i18n="addStaff">+ Personel Ekle</button>
+            <div style="margin-top:12px; overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="username">Kullanıcı</th>
+                    <th data-i18n="fullName">Ad Soyad</th>
+                    <th data-i18n="branch">Şube</th>
+                    <th data-i18n="role">Rol</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="staffTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: HAKKINDA -->
+      <section id="tab-hakkinda" style="display:none;">
+        <div class="filter-card">
+          <h3 style="color:var(--navy); margin-bottom:8px;">Elektrofoni Teknik Servis — Full-Stack Cloudflare D1 Edition</h3>
+          <p style="color:var(--muted); margin-bottom:10px;" data-i18n="aboutDesc">
+            Bu sistem Cloudflare Workers ve Cloudflare D1 merkezi veritabanı altyapısı üzerinde çalışır. Tüm şubeler, teknisyenler, ikna birimleri ve kargo departmanları eşzamanlı olarak aynı veritabanı üzerinden kayıt açabilir, fiyat onayı alabilir ve barkod/kargo fişi yazdırabilir.
+          </p>
+          <ul style="margin-inline-start:18px; line-height:1.8;">
+            <li><strong>Veritabanı:</strong> Cloudflare D1 (SQLite Edge Database — <code>DB</code> binding)</li>
+            <li><strong>Kimlik Doğrulama:</strong> SHA-256 Şifreleme + Oturum Token Yönetimi</li>
+            <li><strong>Denetim İzi (Audit Trail):</strong> Her durum ve fiyat değişikliği kullanıcı adı ve saat bilgisiyle kaydedilir</li>
+            <li><strong>Çift Dil Desteği:</strong> Türkçe (LTR) ve العربية (RTL) anlık geçiş</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Ticket Create / Edit Modal -->
+  <div id="ticketModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <span id="ticketModalTitle">Yeni Servis Kaydı</span>
+        <button class="modal-close" onclick="closeModal('ticketModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="tId" />
+        <div class="grid-3">
+          <div class="field"><label data-i18n="customer">Müşteri / Unvan *</label><input type="text" id="tUnvan" required /></div>
+          <div class="field"><label data-i18n="authorized">Yetkili Kişi</label><input type="text" id="tYetkili" /></div>
+          <div class="field"><label data-i18n="phone">Telefon *</label><input type="text" id="tTelefon" placeholder="05XX XXX XX XX" /></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label data-i18n="address">Adres / Şehir</label><input type="text" id="tAdres" /></div>
+          <div class="field"><label data-i18n="cargoFirm">Kargo Firması</label>
+            <select id="tKargo">
+              <option value="Yurtiçi Kargo">Yurtiçi Kargo</option>
+              <option value="Aras Kargo">Aras Kargo</option>
+              <option value="MNG Kargo">MNG Kargo</option>
+              <option value="Sürat Kargo">Sürat Kargo</option>
+              <option value="Elden Teslim">Elden Teslim</option>
+            </select>
+          </div>
+          <div class="field"><label data-i18n="cargoTrack">Kargo Takip No</label><input type="text" id="tKargoNo" /></div>
+        </div>
+
+        <hr style="margin:10px 0; border:none; border-top:1px solid var(--border);" />
+
+        <div class="grid-3">
+          <div class="field"><label data-i18n="group">Cihaz Grubu</label>
+            <select id="tGrup">
+              <option value="Bilgisayar">Bilgisayar</option>
+              <option value="Telefon">Telefon</option>
+              <option value="Tablet">Tablet</option>
+              <option value="Yazıcı">Yazıcı</option>
+              <option value="Diğer">Diğer</option>
+            </select>
+          </div>
+          <div class="field"><label data-i18n="productName">Ürün / Marka Model *</label><input type="text" id="tUrun" placeholder="MONSTER, LENOVO..." /></div>
+          <div class="field"><label data-i18n="serialNo">Seri No / IMEI</label><input type="text" id="tSeri" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label data-i18n="accessories">Teslim Alınan Aksesuarlar</label><input type="text" id="tAksesuar" placeholder="Adaptör, Çanta..." /></div>
+          <div class="field"><label data-i18n="colPlanlanan">Planlanan Teslim Tarihi</label><input type="date" id="tPlanlanan" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label data-i18n="faultDesc">Müşteri Arıza Şikayeti *</label><textarea id="tAriza" rows="2"></textarea></div>
+          <div class="field"><label data-i18n="techReport">Teknik Servis Raporu / Yapılan İşlem</label><textarea id="tRapor" rows="2"></textarea></div>
+        </div>
+
+        <hr style="margin:10px 0; border:none; border-top:1px solid var(--border);" />
+
+        <div class="grid-3">
+          <div class="field"><label data-i18n="statusDept">Durum / Birim</label><select id="tDurum"></select></div>
+          <div class="field"><label data-i18n="paymentStatus">Ödeme Durumu</label>
+            <select id="tOdeme">
+              <option value="Ödenmedi">Ödenmedi / غير مدفوع</option>
+              <option value="Kapıda Ödeme">Kapıda Ödeme / الدفع عند الاستلام</option>
+              <option value="Havale/EFT">Havale/EFT / تحويل بنكي</option>
+              <option value="Kredi Kartı">Kredi Kartı / بطاقة ائتمان</option>
+              <option value="Garanti Kapsamı">Garanti Kapsamı / مشمول بالضمان</option>
+            </select>
+          </div>
+          <div class="field"><label data-i18n="assignedStaff">Sorumlu Personel</label><input type="text" id="tPersonel" /></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field"><label data-i18n="partsCost">Parça Ücreti (₺)</label><input type="number" step="0.01" id="tParca" value="0" oninput="recalcTotal()" /></div>
+          <div class="field"><label data-i18n="laborCost">İşçilik Ücreti (₺)</label><input type="number" step="0.01" id="tIscilik" value="0" oninput="recalcTotal()" /></div>
+          <div class="field"><label data-i18n="totalAmount">Genel Toplam (+%20 KDV) ₺</label><input type="number" step="0.01" id="tTutar" value="0" style="font-weight:700; background:#f0fdf4;" /></div>
+        </div>
+
+        <!-- WhatsApp Quick Message & Audit Trail (Visible on Edit) -->
+        <div id="editExtras" style="display:none; margin-top:10px;">
+          <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:6px; padding:10px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="color:#166534;" data-i18n="waTemplate">📱 Müşteri Bilgilendirme Mesajı (WhatsApp / SMS)</strong>
+              <button class="btn btn-success" style="padding:3px 8px; font-size:11px;" onclick="copyWaMessage()" data-i18n="copyMsg">Mesajı Kopyala</button>
+            </div>
+            <textarea id="waText" rows="2" style="width:100%; font-size:11px; padding:6px; border:1px solid #bbf7d0; border-radius:4px;"></textarea>
+          </div>
+
+          <div>
+            <strong style="font-size:12px; color:var(--navy);" data-i18n="auditTrail">🕒 İşlem Geçmişi (D1 Audit Log)</strong>
+            <div class="log-list" id="ticketLogsList" style="margin-top:4px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('ticketModal')" data-i18n="cancel">İptal</button>
+        <button class="btn btn-success" onclick="saveTicket()" data-i18n="save">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print Document Modal -->
+  <div id="printModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 760px;">
+      <div class="modal-header">
+        <span id="printModalTitle">Belge Önizleme</span>
+        <button class="modal-close" onclick="closeModal('printModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="printArea"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('printModal')" data-i18n="close">Kapat</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ <span data-i18n="printNow">Yazdır</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div id="passModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 380px;">
+      <div class="modal-header">
+        <span data-i18n="changePass">Şifre Değiştir</span>
+        <button class="modal-close" onclick="closeModal('passModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field"><label data-i18n="oldPass">Mevcut Şifre</label><input type="password" id="oldPassInput" /></div>
+        <div class="field"><label data-i18n="newPass">Yeni Şifre</label><input type="password" id="newPassInput" /></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('passModal')" data-i18n="cancel">İptal</button>
+        <button class="btn btn-primary" onclick="submitPasswordChange()" data-i18n="save">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STATUS_LIST = [
+      "İKNA BİRİMİ 1",
+      "İKNA BİRİMİ 2",
+      "İKNA BİRİMİ 3",
+      "İKNA BİRİMİ 4",
+      "ONAY ALINDI",
+      "OFİS TAMİR",
+      "Kargo için hazır",
+      "KARGOYA TESLİM",
+      "TESLİM EDİLDİ",
+      "İADE / İPTAL"
+    ];
+
+    const I18N = {
+      tr: {
+        loginSub: "Cloudflare D1 Merkezi Servis Yönetim Paneli",
+        username: "Kullanıcı Adı",
+        password: "Şifre",
+        loginBtn: "Giriş Yap",
+        quickAccounts: "Hızlı Personel Girişi (Şifre: 1234):",
+        navServis: "Servis",
+        navRaporlar: "Raporlar",
+        navAyarlar: "Ayarlar",
+        navHakkinda: "Hakkında",
+        newTicket: "Yeni Servis Kaydı",
+        serviceRecords: "Servis Kayıtları",
+        allRecords: "Hepsi",
+        branch: "Şube",
+        role: "Yetki Rolü",
+        changePass: "Şifre Değiştir",
+        logout: "Çıkış Yap",
+        byRegDate: "Kayıt Tarihine Göre",
+        byPlanDate: "Planlanan Teslim Tarihine Göre",
+        search: "Ara",
+        clear: "Temizle",
+        group: "Grup",
+        productName: "Ürün Adı",
+        description: "Açıklama",
+        address: "Adres",
+        customer: "Unvan",
+        authorized: "Yetkili",
+        serialNo: "Seri No",
+        trackingNo: "Takip No",
+        unitFilter: "Birim / Durum Seçimi",
+        addService: "Servis Ekle",
+        editService: "Düzenle / Detay",
+        showInvoice: "Fatura Göster",
+        deleteService: "Servis Sil",
+        cargoSlip: "Kargo Fişi",
+        serviceReport: "Servis Rapor",
+        deliveryForm: "Teslim Formu",
+        requestForm: "Talep Formu",
+        printLabel: "Etiket Yazdır",
+        refresh: "Yenile",
+        colTakip: "Takip No",
+        colTarih: "Tarih",
+        colBizde: "Bizde Kalan",
+        colUnvan: "Unvan",
+        colYetkili: "Yetkili",
+        colUrun: "Ürün / Araç",
+        colSeri: "Seri No",
+        colGrup: "Grubu",
+        colPlanlanan: "Planlanan Teslim Tarihi",
+        colTeslimDurumu: "Teslim Durumu",
+        colTutar: "Tutar",
+        colDurum: "Durum",
+        repByStatus: "Durum / Birim Bazlı Dağılım",
+        repByBrand: "Marka & Ürün Bazlı Dağılım",
+        companySettings: "Firma & Fatura Bilgileri",
+        companyName: "Firma Adı",
+        phone: "Telefon",
+        taxOffice: "Vergi Dairesi",
+        taxNumber: "Vergi No",
+        saveSettings: "Ayarları D1'e Kaydet",
+        staffManagement: "Personel & Yetki Yönetimi",
+        fullName: "Ad Soyad / Birim",
+        addStaff: "+ Personel Ekle",
+        cargoFirm: "Kargo Firması",
+        cargoTrack: "Kargo Takip No",
+        accessories: "Teslim Alınan Aksesuarlar",
+        faultDesc: "Müşteri Arıza Şikayeti *",
+        techReport: "Teknik Servis Raporu / Yapılan İşlem",
+        statusDept: "Durum / Birim",
+        paymentStatus: "Ödeme Durumu",
+        assignedStaff: "Sorumlu Personel",
+        partsCost: "Parça Ücreti (₺)",
+        laborCost: "İşçilik Ücreti (₺)",
+        totalAmount: "Genel Toplam (+%20 KDV) ₺",
+        waTemplate: "📱 Müşteri Bilgilendirme Mesajı (WhatsApp / SMS)",
+        copyMsg: "Mesajı Kopyala",
+        auditTrail: "🕒 İşlem Geçmişi (D1 Audit Log)",
+        cancel: "İptal",
+        save: "Kaydet",
+        close: "Kapat",
+        printNow: "Yazdır",
+        oldPass: "Mevcut Şifre",
+        newPass: "Yeni Şifre"
+      },
+      ar: {
+        loginSub: "لوحة إدارة الصيانة المركزية — قاعدة بيانات Cloudflare D1",
+        username: "اسم المستخدم",
+        password: "كلمة المرور",
+        loginBtn: "تسجيل الدخول",
+        quickAccounts: "دخول سريع للموظفين (كلمة المرور: 1234):",
+        navServis: "الصيانة",
+        navRaporlar: "التقارير",
+        navAyarlar: "الإعدادات",
+        navHakkinda: "حول النظام",
+        newTicket: "تسجيل صيانة جديدة",
+        serviceRecords: "سجلات الصيانة",
+        allRecords: "الكل (جميع السجلات)",
+        branch: "الفرع",
+        role: "الصلاحية",
+        changePass: "تغيير كلمة المرور",
+        logout: "تسجيل الخروج",
+        byRegDate: "حسب تاريخ التسجيل",
+        byPlanDate: "حسب تاريخ التسليم المخطط",
+        search: "بحث",
+        clear: "مسح الفلاتر",
+        group: "المجموعة",
+        productName: "اسم المنتج / الماركة",
+        description: "وصف العطل",
+        address: "العنوان",
+        customer: "اسم العميل / الشركة",
+        authorized: "الشخص المفوض",
+        serialNo: "الرقم التسلسلي",
+        trackingNo: "رقم التتبع",
+        unitFilter: "تصفية الأقسام والحالات",
+        addService: "إضافة صيانة",
+        editService: "تعديل / تفاصيل",
+        showInvoice: "عرض الفاتورة",
+        deleteService: "حذف السجل",
+        cargoSlip: "بوليصة الشحن",
+        serviceReport: "تقرير الصيانة",
+        deliveryForm: "نموذج التسليم",
+        requestForm: "نموذج الطلب",
+        printLabel: "طباعة ملصق",
+        refresh: "تحديث",
+        colTakip: "رقم التتبع",
+        colTarih: "التاريخ",
+        colBizde: "مدة البقاء",
+        colUnvan: "اسم العميل",
+        colYetkili: "المفوض",
+        colUrun: "الجهاز / الموديل",
+        colSeri: "الرقم التسلسلي",
+        colGrup: "المجموعة",
+        colPlanlanan: "التسليم المخطط",
+        colTeslimDurumu: "حالة التسليم",
+        colTutar: "المبلغ",
+        colDurum: "الحالة / القسم",
+        repByStatus: "التوزيع حسب القسم والحالة",
+        repByBrand: "التوزيع حسب الماركة ونوع الجهاز",
+        companySettings: "بيانات المركز والفوترة",
+        companyName: "اسم المركز",
+        phone: "الهاتف",
+        taxOffice: "الدائرة الضريبية",
+        taxNumber: "الرقم الضريبي",
+        saveSettings: "حفظ الإعدادات في D1",
+        staffManagement: "إدارة الموظفين والصلاحيات",
+        fullName: "الاسم الكامل / القسم",
+        addStaff: "+ إضافة موظف",
+        cargoFirm: "شركة الشحن",
+        cargoTrack: "رقم تتبع الشحنة",
+        accessories: "الملحقات المستلمة",
+        faultDesc: "وصف العطل من العميل *",
+        techReport: "التقرير الفني والإجراءات المنفذة",
+        statusDept: "الحالة / القسم",
+        paymentStatus: "حالة الدفع",
+        assignedStaff: "الموظف المسؤول",
+        partsCost: "تكلفة القطع (₺)",
+        laborCost: "أجور اليد (₺)",
+        totalAmount: "الإجمالي شامل الضريبة (₺)",
+        waTemplate: "📱 رسالة إشعار العميل (واتساب / SMS)",
+        copyMsg: "نسخ الرسالة",
+        auditTrail: "🕒 سجل الحركات والتعديلات (D1 Audit Log)",
+        cancel: "إلغاء",
+        save: "حفظ",
+        close: "إغلاق",
+        printNow: "طباعة الآن",
+        oldPass: "كلمة المرور الحالية",
+        newPass: "كلمة المرور الجديدة"
+      }
+    };
+
+    let lang = localStorage.getItem("ts_lang") || "tr";
+    let token = localStorage.getItem("ts_token") || "";
+    let currentUser = null;
+    let allTickets = [];
+    let selectedTicketId = null;
+    let activeSidebarStatus = "ALL";
+    let companySettings = {
+      company_name: "Elektrofoni Teknik Servis",
+      company_phone: "0850 300 00 00",
+      company_address: "Osmangazi / Bursa, Türkiye",
+      tax_office: "Osmangazi V.D.",
+      tax_number: "1234567890"
+    };
+
+    function t(key) {
+      return (I18N[lang] && I18N[lang][key]) || I18N.tr[key] || key;
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        el.textContent = t(key);
+      });
+      renderSidebar();
+      renderTable();
+    }
+
+    function toggleLang() {
+      lang = lang === "tr" ? "ar" : "tr";
+      localStorage.setItem("ts_lang", lang);
+      applyTranslations();
+    }
+
+    async function apiFetch(url, options = {}) {
+      const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+      if (token) headers["Authorization"] = `Bearer ${token}`;
+      const res = await fetch(url, { ...options, headers });
+      const data = await res.json();
+      if (data.code === "D1_NOT_BOUND") {
+        const banner = document.getElementById("dbAlertBanner");
+        banner.style.display = "block";
+        banner.textContent = lang === "ar"
+          ? "⚠️ تنبيه: قاعدة البيانات Cloudflare D1 غير مربوطة بعد بالمتغير DB. اربطها من إعدادات Workers & Pages > Settings > Bindings."
+          : "⚠️ Uyarı: Cloudflare D1 veritabanı henüz 'DB' değişkenine bağlanmamış. Workers & Pages > Settings > Bindings bölümünden bağlayın.";
+        const badge = document.getElementById("dbBadge");
+        badge.className = "db-badge err";
+        badge.textContent = "● D1 Bağlı Değil";
+      } else if (res.ok) {
+        const badge = document.getElementById("dbBadge");
+        badge.className = "db-badge";
+        badge.textContent = lang === "ar" ? "● متصل بـ D1" : "● D1 Bağlı";
+      }
+      if (res.status === 401 && url !== "/api/auth/login") {
+        handleLogout(true);
+      }
+      return { ok: res.ok, status: res.status, data };
+    }
+
+    function quickFill(u) {
+      document.getElementById("loginUser").value = u;
+      document.getElementById("loginPass").value = "1234";
+      handleLogin();
+    }
+
+    async function handleLogin() {
+      const username = document.getElementById("loginUser").value.trim();
+      const password = document.getElementById("loginPass").value;
+      const errBox = document.getElementById("loginError");
+      errBox.style.display = "none";
+
+      const { ok, data } = await apiFetch("/api/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ username, password })
+      });
+
+      if (!ok || !data.ok) {
+        errBox.textContent = data.error || "Giriş başarısız";
+        errBox.style.display = "block";
+        return;
+      }
+
+      token = data.token;
+      currentUser = data.user;
+      localStorage.setItem("ts_token", token);
+      enterApp();
+    }
+
+    async function handleLogout(skipApi = false) {
+      if (!skipApi && token) {
+        await apiFetch("/api/auth/logout", { method: "POST" });
+      }
+      token = "";
+      currentUser = null;
+      localStorage.removeItem("ts_token");
+      document.getElementById("loginScreen").style.display = "flex";
+    }
+
+    async function enterApp() {
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("userFullName").textContent = currentUser.full_name;
+      document.getElementById("userDept").textContent = currentUser.department;
+      document.getElementById("userBranch").textContent = currentUser.branch;
+      document.getElementById("userRole").textContent = currentUser.role;
+      document.getElementById("userAvatar").textContent = currentUser.full_name.slice(0, 2).toUpperCase();
+
+      populateStatusSelects();
+      await Promise.all([loadSettings(), loadTickets()]);
+    }
+
+    function populateStatusSelects() {
+      const tDurum = document.getElementById("tDurum");
+      tDurum.innerHTML = STATUS_LIST.map((s) => `<option value="${s}">${s}</option>`).join("");
+
+      const checks = document.getElementById("quickStatusChecks");
+      checks.innerHTML = STATUS_LIST.map(
+        (s) => `<label><input type="checkbox" class="q-status" value="${s}" onchange="renderTable()" /> ${s}</label>`
+      ).join("");
+    }
+
+    async function loadSettings() {
+      const { ok, data } = await apiFetch("/api/settings");
+      if (ok && data.settings) {
+        companySettings = { ...companySettings, ...data.settings };
+        document.getElementById("headerCompanyName").textContent = companySettings.company_name.split(" ")[0] || "Elektrofoni";
+        document.getElementById("loginCompanyTitle").textContent = companySettings.company_name;
+        document.getElementById("setCompanyName").value = companySettings.company_name || "";
+        document.getElementById("setCompanyPhone").value = companySettings.company_phone || "";
+        document.getElementById("setCompanyAddress").value = companySettings.company_address || "";
+        document.getElementById("setTaxOffice").value = companySettings.tax_office || "";
+        document.getElementById("setTaxNumber").value = companySettings.tax_number || "";
+      }
+    }
+
+    async function saveSettings() {
+      const payload = {
+        company_name: document.getElementById("setCompanyName").value.trim(),
+        company_phone: document.getElementById("setCompanyPhone").value.trim(),
+        company_address: document.getElementById("setCompanyAddress").value.trim(),
+        tax_office: document.getElementById("setTaxOffice").value.trim(),
+        tax_number: document.getElementById("setTaxNumber").value.trim()
+      };
+      const { ok } = await apiFetch("/api/settings", { method: "POST", body: JSON.stringify(payload) });
+      if (ok) {
+        await loadSettings();
+        alert(lang === "ar" ? "تم حفظ الإعدادات بنجاح" : "Ayarlar başarıyla kaydedildi.");
+      }
+    }
+
+    async function loadTickets() {
+      const { ok, data } = await apiFetch("/api/tickets");
+      if (ok && data.tickets) {
+        allTickets = data.tickets;
+        renderSidebar();
+        renderTable();
+        renderReports();
+      }
+    }
+
+    function renderSidebar() {
+      const counts = { ALL: allTickets.length };
+      STATUS_LIST.forEach((s) => (counts[s] = 0));
+      allTickets.forEach((tk) => {
+        if (counts[tk.durum] !== undefined) counts[tk.durum]++;
+      });
+
+      document.getElementById("totalBadge").textContent = counts.ALL;
+      const tree = document.getElementById("statusTree");
+      let html = `
+        <li class="status-item ${activeSidebarStatus === "ALL" ? "active" : ""}" onclick="selectSidebarStatus('ALL')">
+          <span>📋 ${t("allRecords")}</span>
+          <span class="status-count">${counts.ALL}</span>
+        </li>
+      `;
+      STATUS_LIST.forEach((s) => {
+        html += `
+          <li class="status-item ${activeSidebarStatus === s ? "active" : ""}" onclick="selectSidebarStatus('${s}')">
+            <span>• ${s}</span>
+            <span class="status-count">${counts[s] || 0}</span>
+          </li>
+        `;
+      });
+      tree.innerHTML = html;
+    }
+
+    function selectSidebarStatus(st) {
+      activeSidebarStatus = st;
+      renderSidebar();
+      renderTable();
+    }
+
+    function getFilteredTickets() {
+      const dateType = document.querySelector('input[name="dateType"]:checked')?.value || "kayit";
+      const dFrom = document.getElementById("fDateFrom").value;
+      const dTo = document.getElementById("fDateTo").value;
+      const grup = document.getElementById("fGrup").value;
+      const urun = document.getElementById("fUrun").value.trim().toLowerCase();
+      const aciklama = document.getElementById("fAciklama").value.trim().toLowerCase();
+      const adres = document.getElementById("fAdres").value.trim().toLowerCase();
+      const unvan = document.getElementById("fUnvan").value.trim().toLowerCase();
+      const yetkili = document.getElementById("fYetkili").value.trim().toLowerCase();
+      const seri = document.getElementById("fSeri").value.trim().toLowerCase();
+      const takip = document.getElementById("fTakip").value.trim();
+      const checkedStatuses = Array.from(document.querySelectorAll(".q-status:checked")).map((c) => c.value);
+
+      return allTickets.filter((tk) => {
+        if (activeSidebarStatus !== "ALL" && tk.durum !== activeSidebarStatus) return false;
+        if (checkedStatuses.length > 0 && !checkedStatuses.includes(tk.durum)) return false;
+
+        const targetDate = dateType === "teslim" ? tk.planlanan_teslim : tk.kayit_tarihi;
+        if (dFrom && targetDate < dFrom) return false;
+        if (dTo && targetDate > dTo) return false;
+
+        if (grup && tk.grubu !== grup) return false;
+        if (urun && !tk.urun_adi.toLowerCase().includes(urun)) return false;
+        if (aciklama && !(tk.ariza_aciklama + " " + tk.teknik_rapor).toLowerCase().includes(aciklama)) return false;
+        if (adres && !tk.adres.toLowerCase().includes(adres)) return false;
+        if (unvan && !tk.unvan.toLowerCase().includes(unvan)) return false;
+        if (yetkili && !tk.yetkili.toLowerCase().includes(yetkili)) return false;
+        if (seri && !tk.seri_no.toLowerCase().includes(seri)) return false;
+        if (takip && !String(tk.takip_no).includes(takip)) return false;
+        return true;
+      });
+    }
+
+    function applyFilters() { renderTable(); }
+    function clearFilters() {
+      document.getElementById("fDateFrom").value = "";
+      document.getElementById("fDateTo").value = "";
+      document.getElementById("fGrup").value = "";
+      document.getElementById("fUrun").value = "";
+      document.getElementById("fAciklama").value = "";
+      document.getElementById("fAdres").value = "";
+      document.getElementById("fUnvan").value = "";
+      document.getElementById("fYetkili").value = "";
+      document.getElementById("fSeri").value = "";
+      document.getElementById("fTakip").value = "";
+      document.querySelectorAll(".q-status").forEach((c) => (c.checked = false));
+      activeSidebarStatus = "ALL";
+      renderSidebar();
+      renderTable();
+    }
+
+    function calcDaysDiff(dateStr) {
+      if (!dateStr) return 0;
+      const d1 = new Date(dateStr + "T00:00:00");
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      return Math.round((today - d1) / 86400000);
+    }
+
+    function getStatusPillClass(durum) {
+      if (durum.startsWith("İKNA")) return "pill-purple";
+      if (durum === "ONAY ALINDI") return "pill-blue";
+      if (durum === "OFİS TAMİR") return "pill-orange";
+      if (durum === "Kargo için hazır" || durum === "KARGOYA TESLİM" || durum === "TESLİM EDİLDİ") return "pill-green";
+      return "pill-red";
+    }
+
+    function formatMoney(val) {
+      return Number(val || 0).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderTable() {
+      const rows = getFilteredTickets();
+      const tbody = document.getElementById("ticketsBody");
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:24px; color:var(--muted);">${
+          lang === "ar" ? "لا توجد سجلات مطابقة" : "Kayıt bulunamadı."
+        }</td></tr>`;
+        updateToolbarButtons();
+        return;
+      }
+
+      tbody.innerHTML = rows.map((tk) => {
+        const stayDays = Math.max(0, calcDaysDiff(tk.kayit_tarihi));
+        const slaDiff = calcDaysDiff(tk.planlanan_teslim); // positive = overdue
+        let slaHtml = "";
+        if (tk.durum === "TESLİM EDİLDİ" || tk.durum === "KARGOYA TESLİM") {
+          slaHtml = `<span class="pill pill-gray">${lang === "ar" ? "تم التسليم" : "Teslim Edildi"}</span>`;
+        } else if (slaDiff > 0) {
+          slaHtml = `<span class="pill pill-red">${slaDiff} ${lang === "ar" ? "يوم تأخير" : "Gün Geçmiş"}</span>`;
+        } else {
+          slaHtml = `<span class="pill pill-green">${Math.abs(slaDiff)} ${lang === "ar" ? "يوم متبقي" : "Gün Kaldı"}</span>`;
+        }
+
+        const isSelected = tk.id === selectedTicketId;
+        return `
+          <tr class="${isSelected ? "selected" : ""}" onclick="selectRow(${tk.id})" ondblclick="openTicketModal(${tk.id})">
+            <td><strong>${tk.takip_no}</strong></td>
+            <td>${tk.kayit_tarihi}</td>
+            <td><span class="pill ${stayDays >= 4 ? "pill-orange" : "pill-gray"}">${stayDays} ${lang === "ar" ? "يوم" : "gün"}</span></td>
+            <td><strong>${tk.unvan}</strong></td>
+            <td>${tk.yetkili}</td>
+            <td>${tk.urun_adi}</td>
+            <td>${tk.seri_no || "-"}</td>
+            <td>${tk.grubu}</td>
+            <td>${tk.planlanan_teslim}</td>
+            <td>${slaHtml}</td>
+            <td style="text-align:end; font-weight:700;">${formatMoney(tk.tutar)}</td>
+            <td><span class="pill ${getStatusPillClass(tk.durum)}">${tk.durum}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      updateToolbarButtons();
+    }
+
+    function selectRow(id) {
+      selectedTicketId = id;
+      renderTable();
+    }
+
+    function updateToolbarButtons() {
+      const hasSel = allTickets.some((t) => t.id === selectedTicketId);
+      ["btnEdit", "btnInvoice", "btnDelete", "btnCargo", "btnReport", "btnDelivery", "btnRequest", "btnLabel"].forEach((id) => {
+        document.getElementById(id).disabled = !hasSel;
+      });
+    }
+
+    function editSelectedTicket() {
+      if (selectedTicketId) openTicketModal(selectedTicketId);
+    }
+
+    function recalcTotal() {
+      const p = Number(document.getElementById("tParca").value || 0);
+      const i = Number(document.getElementById("tIscilik").value || 0);
+      const total = ((p + i) * 1.2).toFixed(2);
+      document.getElementById("tTutar").value = total;
+    }
+
+    async function openTicketModal(id) {
+      const modal = document.getElementById("ticketModal");
+      const extras = document.getElementById("editExtras");
+
+      if (!id) {
+        document.getElementById("ticketModalTitle").textContent = t("newTicket");
+        document.getElementById("tId").value = "";
+        document.getElementById("tUnvan").value = "";
+        document.getElementById("tYetkili").value = "";
+        document.getElementById("tTelefon").value = "";
+        document.getElementById("tAdres").value = "";
+        document.getElementById("tKargo").value = "Yurtiçi Kargo";
+        document.getElementById("tKargoNo").value = "";
+        document.getElementById("tGrup").value = "Bilgisayar";
+        document.getElementById("tUrun").value = "";
+        document.getElementById("tSeri").value = "";
+        document.getElementById("tAksesuar").value = "";
+        const defDate = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
+        document.getElementById("tPlanlanan").value = defDate;
+        document.getElementById("tAriza").value = "";
+        document.getElementById("tRapor").value = "";
+        document.getElementById("tDurum").value = "OFİS TAMİR";
+        document.getElementById("tOdeme").value = "Ödenmedi";
+        document.getElementById("tPersonel").value = currentUser ? currentUser.full_name : "";
+        document.getElementById("tParca").value = "0";
+        document.getElementById("tIscilik").value = "0";
+        document.getElementById("tTutar").value = "0";
+        extras.style.display = "none";
+        modal.classList.add("open");
+        return;
+      }
+
+      const { ok, data } = await apiFetch(`/api/tickets/${id}`);
+      if (!ok || !data.ticket) return;
+      const tk = data.ticket;
+
+      document.getElementById("ticketModalTitle").textContent = `${lang === "ar" ? "تذكرة رقم" : "Servis Kaydı"} #${tk.takip_no}`;
+      document.getElementById("tId").value = tk.id;
+      document.getElementById("tUnvan").value = tk.unvan;
+      document.getElementById("tYetkili").value = tk.yetkili;
+      document.getElementById("tTelefon").value = tk.telefon;
+      document.getElementById("tAdres").value = tk.adres;
+      document.getElementById("tKargo").value = tk.kargo_firmasi;
+      document.getElementById("tKargoNo").value = tk.kargo_takip_no || "";
+      document.getElementById("tGrup").value = tk.grubu;
+      document.getElementById("tUrun").value = tk.urun_adi;
+      document.getElementById("tSeri").value = tk.seri_no;
+      document.getElementById("tAksesuar").value = tk.aksesuarlar || "";
+      document.getElementById("tPlanlanan").value = tk.planlanan_teslim;
+      document.getElementById("tAriza").value = tk.ariza_aciklama;
+      document.getElementById("tRapor").value = tk.teknik_rapor || "";
+      document.getElementById("tDurum").value = tk.durum;
+      document.getElementById("tOdeme").value = tk.odeme_durumu;
+      document.getElementById("tPersonel").value = tk.atanan_personel || "";
+      document.getElementById("tParca").value = tk.parca_ucreti;
+      document.getElementById("tIscilik").value = tk.iscilik_ucreti;
+      document.getElementById("tTutar").value = tk.tutar;
+
+      // WhatsApp / SMS message template
+      document.getElementById("waText").value = lang === "ar"
+        ? `مرحباً ${tk.unvan}، بخصوص جهازكم (${tk.urun_adi}) برقم التتبع #${tk.takip_no}: الحالة الحالية هي [${tk.durum}] والتكلفة الإجمالية ${formatMoney(tk.tutar)} ₺. ${companySettings.company_name}`
+        : `Sayın ${tk.unvan}, #${tk.takip_no} takip numaralı (${tk.urun_adi}) cihazınızın güncel durumu: [${tk.durum}]. Toplam Servis Tutarı: ${formatMoney(tk.tutar)} ₺. ${companySettings.company_name}`;
+
+      // Render audit logs
+      const logsList = document.getElementById("ticketLogsList");
+      logsList.innerHTML = (data.logs || []).map((l) => `
+        <div class="log-entry">
+          <strong>${l.action}</strong> — <span style="color:var(--primary);">${l.user_name}</span>
+          <span style="color:var(--muted); float:inline-end;">${l.created_at}</span>
+          ${l.note ? `<div style="color:#475569;">${l.note}</div>` : ""}
+        </div>
+      `).join("") || `<div style="color:var(--muted);">Kayıt geçmişi yok.</div>`;
+
+      extras.style.display = "block";
+      modal.classList.add("open");
+    }
+
+    function copyWaMessage() {
+      const txt = document.getElementById("waText");
+      txt.select();
+      navigator.clipboard.writeText(txt.value);
+      alert(lang === "ar" ? "تم نسخ الرسالة" : "Mesaj panoya kopyalandı.");
+    }
+
+    async function saveTicket() {
+      const id = document.getElementById("tId").value;
+      const payload = {
+        unvan: document.getElementById("tUnvan").value.trim(),
+        yetkili: document.getElementById("tYetkili").value.trim(),
+        telefon: document.getElementById("tTelefon").value.trim(),
+        adres: document.getElementById("tAdres").value.trim(),
+        kargo_firmasi: document.getElementById("tKargo").value,
+        kargo_takip_no: document.getElementById("tKargoNo").value.trim(),
+        grubu: document.getElementById("tGrup").value,
+        urun_adi: document.getElementById("tUrun").value.trim(),
+        seri_no: document.getElementById("tSeri").value.trim(),
+        aksesuarlar: document.getElementById("tAksesuar").value.trim(),
+        planlanan_teslim: document.getElementById("tPlanlanan").value,
+        ariza_aciklama: document.getElementById("tAriza").value.trim(),
+        teknik_rapor: document.getElementById("tRapor").value.trim(),
+        durum: document.getElementById("tDurum").value,
+        odeme_durumu: document.getElementById("tOdeme").value,
+        atanan_personel: document.getElementById("tPersonel").value.trim(),
+        parca_ucreti: Number(document.getElementById("tParca").value || 0),
+        iscilik_ucreti: Number(document.getElementById("tIscilik").value || 0),
+        tutar: Number(document.getElementById("tTutar").value || 0)
+      };
+
+      if (!payload.unvan || !payload.urun_adi) {
+        alert(lang === "ar" ? "يرجى إدخال اسم العميل واسم الجهاز" : "Lütfen müşteri unvanı ve ürün adını girin.");
+        return;
+      }
+
+      const url = id ? `/api/tickets/${id}` : "/api/tickets";
+      const method = id ? "PUT" : "POST";
+      const { ok, data } = await apiFetch(url, { method, body: JSON.stringify(payload) });
+
+      if (ok && data.ok) {
+        closeModal("ticketModal");
+        await loadTickets();
+      } else {
+        alert(data.error || "Hata oluştu");
+      }
+    }
+
+    async function deleteSelectedTicket() {
+      if (!selectedTicketId) return;
+      const msg = lang === "ar" ? "هل أنت متأكد من حذف هذا السجل نهائياً من قاعدة البيانات؟" : "Bu servis kaydını kalıcı olarak silmek istediğinize emin misiniz?";
+      if (!confirm(msg)) return;
+      const { ok } = await apiFetch(`/api/tickets/${selectedTicketId}`, { method: "DELETE" });
+      if (ok) {
+        selectedTicketId = null;
+        await loadTickets();
+      }
+    }
+
+    function openPrintDoc(type) {
+      const tk = allTickets.find((x) => x.id === selectedTicketId);
+      if (!tk) return;
+      const area = document.getElementById("printArea");
+      const titleEl = document.getElementById("printModalTitle");
+
+      if (type === "label") {
+        titleEl.textContent = "Etiket Yazdır / طباعة ملصق";
+        area.innerHTML = `
+          <div class="print-sheet" style="max-width:340px; margin:0 auto; text-align:center; padding:12px;">
+            <div style="font-weight:800; font-size:14px;">${companySettings.company_name}</div>
+            <div class="barcode-box">*${tk.takip_no}*</div>
+            <div style="font-size:12px; margin-top:4px;"><strong>${tk.unvan}</strong></div>
+            <div style="font-size:11px;">${tk.urun_adi} | SN: ${tk.seri_no || "-"}</div>
+            <div style="font-size:11px; margin-top:4px;">Tarih: ${tk.kayit_tarihi} | Durum: ${tk.durum}</div>
+          </div>
+        `;
+      } else if (type === "cargo") {
+        titleEl.textContent = "Kargo Fişi / بوليصة الشحن";
+        area.innerHTML = `
+          <div class="print-sheet">
+            <div style="display:flex; justify-content:space-between; border-bottom:2px solid #000; padding-bottom:8px; margin-bottom:12px;">
+              <div>
+                <h2>${companySettings.company_name}</h2>
+                <div>${companySettings.company_address} | Tel: ${companySettings.company_phone}</div>
+              </div>
+              <div style="text-align:end;">
+                <div class="barcode-box">*${tk.takip_no}*</div>
+                <div><strong>${tk.kargo_firmasi}</strong></div>
+              </div>
+            </div>
+            <table style="width:100%; border:1px solid #000;">
+              <tr><td style="border:1px solid #000; padding:8px; width:30%;"><strong>ALICI / المستلم</strong></td><td style="border:1px solid #000; padding:8px;"><strong>${tk.unvan}</strong> (${tk.yetkili})</td></tr>
+              <tr><td style="border:1px solid #000; padding:8px;"><strong>TELEFON / الهاتف</strong></td><td style="border:1px solid #000; padding:8px;">${tk.telefon}</td></tr>
+              <tr><td style="border:1px solid #000; padding:8px;"><strong>ADRES / العنوان</strong></td><td style="border:1px solid #000; padding:8px;">${tk.adres}</td></tr>
+              <tr><td style="border:1px solid #000; padding:8px;"><strong>CİHAZ / الجهاز</strong></td><td style="border:1px solid #000; padding:8px;">${tk.urun_adi} (SN: ${tk.seri_no || "-"})</td></tr>
+              <tr><td style="border:1px solid #000; padding:8px;"><strong>ÖDEME / التحصيل</strong></td><td style="border:1px solid #000; padding:8px;">${tk.odeme_durumu} — <strong>${formatMoney(tk.tutar)} ₺</strong></td></tr>
+            </table>
+          </div>
+        `;
+      } else {
+        const docTitles = {
+          invoice: "SERVİS FATURASI / فاتورة صيانة",
+          report: "TEKNİK SERVİS RAPORU / تقرير الفحص الفني",
+          delivery: "CİHAZ TESLİM FORMU / نموذج تسليم جهاز",
+          request: "SERVİS TALEP VE KABUL FORMU / نموذج استلام صيانة"
+        };
+        titleEl.textContent = docTitles[type] || "Servis Belgesi";
+        area.innerHTML = `
+          <div class="print-sheet">
+            <div style="display:flex; justify-content:space-between; border-bottom:2px solid #000; padding-bottom:10px; margin-bottom:14px;">
+              <div>
+                <h2>${companySettings.company_name}</h2>
+                <div>${companySettings.company_address}</div>
+                <div>Tel: ${companySettings.company_phone} | ${companySettings.tax_office} - ${companySettings.tax_number}</div>
+              </div>
+              <div style="text-align:end;">
+                <h3>${docTitles[type]}</h3>
+                <div class="barcode-box">*${tk.takip_no}*</div>
+                <div>Tarih: ${tk.kayit_tarihi}</div>
+              </div>
+            </div>
+            <table style="width:100%; border:1px solid #000; margin-bottom:14px;">
+              <tr><td style="border:1px solid #000; padding:6px; width:25%;"><strong>Müşteri / Unvan:</strong></td><td style="border:1px solid #000; padding:6px;">${tk.unvan}</td>
+                  <td style="border:1px solid #000; padding:6px; width:20%;"><strong>Telefon:</strong></td><td style="border:1px solid #000; padding:6px;">${tk.telefon}</td></tr>
+              <tr><td style="border:1px solid #000; padding:6px;"><strong>Cihaz / Marka:</strong></td><td style="border:1px solid #000; padding:6px;">${tk.urun_adi}</td>
+                  <td style="border:1px solid #000; padding:6px;"><strong>Seri No:</strong></td><td style="border:1px solid #000; padding:6px;">${tk.seri_no || "-"}</td></tr>
+              <tr><td style="border:1px solid #000; padding:6px;"><strong>Aksesuarlar:</strong></td><td colspan="3" style="border:1px solid #000; padding:6px;">${tk.aksesuarlar || "-"}</td></tr>
+              <tr><td style="border:1px solid #000; padding:6px;"><strong>Arıza Açıklaması:</strong></td><td colspan="3" style="border:1px solid #000; padding:6px;">${tk.ariza_aciklama}</td></tr>
+              <tr><td style="border:1px solid #000; padding:6px;"><strong>Teknik Rapor:</strong></td><td colspan="3" style="border:1px solid #000; padding:6px;">${tk.teknik_rapor || "-"}</td></tr>
+            </table>
+            <table style="width:50%; margin-inline-start:auto; border:1px solid #000; margin-bottom:24px;">
+              <tr><td style="border:1px solid #000; padding:6px;">Parça Ücreti:</td><td style="border:1px solid #000; padding:6px; text-align:end;">${formatMoney(tk.parca_ucreti)} ₺</td></tr>
+              <tr><td style="border:1px solid #000; padding:6px;">İşçilik Ücreti:</td><td style="border:1px solid #000; padding:6px; text-align:end;">${formatMoney(tk.iscilik_ucreti)} ₺</td></tr>
+              <tr><td style="border:1px solid #000; padding:6px;"><strong>Genel Toplam (KDV Dahil):</strong></td><td style="border:1px solid #000; padding:6px; text-align:end;"><strong>${formatMoney(tk.tutar)} ₺</strong></td></tr>
+            </table>
+            <div style="display:flex; justify-content:space-between; margin-top:30px; padding-top:10px;">
+              <div><strong>Teslim Eden (Servis Yetkilisi)</strong><br/><br/>İmza / Kaşe</div>
+              <div><strong>Teslim Alan (Müşteri)</strong><br/><br/>Ad Soyad / İmza</div>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById("printModal").classList.add("open");
+    }
+
+    function exportCSV() {
+      const rows = getFilteredTickets();
+      const headers = ["Takip No", "Tarih", "Unvan", "Yetkili", "Telefon", "Urun", "Seri No", "Grubu", "Planlanan Teslim", "Tutar", "Durum"];
+      const csvLines = [headers.join(",")];
+      rows.forEach((r) => {
+        const vals = [r.takip_no, r.kayit_tarihi, r.unvan, r.yetkili, r.telefon, r.urun_adi, r.seri_no, r.grubu, r.planlanan_teslim, r.tutar, r.durum]
+          .map((v) => `"${String(v || "").replace(/"/g, '""')}"`);
+        csvLines.push(vals.join(","));
+      });
+      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `teknik-servis-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    }
+
+    function renderReports() {
+      const total = allTickets.length;
+      const revenue = allTickets.reduce((acc, t) => acc + Number(t.tutar || 0), 0);
+      const pendingApproval = allTickets.filter((t) => t.durum.startsWith("İKNA")).length;
+      const overdue = allTickets.filter((t) => t.durum !== "TESLİM EDİLDİ" && t.durum !== "KARGOYA TESLİM" && calcDaysDiff(t.planlanan_teslim) > 0).length;
+
+      document.getElementById("reportKpis").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">${lang === "ar" ? "إجمالي التذاكر" : "Toplam Servis Kaydı"}</div><div class="kpi-val">${total}</div></div>
+        <div class="kpi-card"><div class="kpi-label">${lang === "ar" ? "إجمالي الإيرادات" : "Toplam Ciro"}</div><div class="kpi-val" style="color:var(--success);">${formatMoney(revenue)} ₺</div></div>
+        <div class="kpi-card"><div class="kpi-label">${lang === "ar" ? "بانتظار موافقة العميل" : "İkna / Onay Bekleyen"}</div><div class="kpi-val" style="color:var(--purple);">${pendingApproval}</div></div>
+        <div class="kpi-card"><div class="kpi-label">${lang === "ar" ? "متأخر عن التسليم" : "Teslim Süresi Geçen"}</div><div class="kpi-val" style="color:var(--danger);">${overdue}</div></div>
+      `;
+
+      const statusCounts = {};
+      STATUS_LIST.forEach((s) => (statusCounts[s] = 0));
+      allTickets.forEach((t) => (statusCounts[t.durum] = (statusCounts[t.durum] || 0) + 1));
+      document.getElementById("repStatusBreakdown").innerHTML = Object.entries(statusCounts).map(([k, v]) => {
+        const pct = total ? Math.round((v / total) * 100) : 0;
+        return `<div style="margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${k}</span><strong>${v} (${pct}%)</strong></div>
+          <div style="height:8px; background:#e2e8f0; border-radius:4px; overflow:hidden; margin-top:3px;">
+            <div style="width:${pct}%; height:100%; background:var(--primary);"></div>
+          </div>
+        </div>`;
+      }).join("");
+
+      const brandCounts = {};
+      allTickets.forEach((t) => {
+        const brand = (t.urun_adi || "Diğer").split(" ")[0].toUpperCase();
+        brandCounts[brand] = (brandCounts[brand] || 0) + 1;
+      });
+      document.getElementById("repBrandBreakdown").innerHTML = Object.entries(brandCounts).map(([k, v]) => {
+        const pct = total ? Math.round((v / total) * 100) : 0;
+        return `<div style="margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${k}</span><strong>${v} (${pct}%)</strong></div>
+          <div style="height:8px; background:#e2e8f0; border-radius:4px; overflow:hidden; margin-top:3px;">
+            <div style="width:${pct}%; height:100%; background:var(--success);"></div>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    async function loadStaffList() {
+      const { ok, data } = await apiFetch("/api/users");
+      if (!ok || !data.users) return;
+      document.getElementById("staffTableBody").innerHTML = data.users.map((u) => `
+        <tr>
+          <td><strong>${u.username}</strong></td>
+          <td>${u.full_name}</td>
+          <td>${u.branch}</td>
+          <td><span class="pill pill-blue">${u.role}</span></td>
+          <td><button class="btn btn-danger" style="padding:2px 6px; font-size:11px;" onclick="deleteStaff(${u.id})">✖</button></td>
+        </tr>
+      `).join("");
+    }
+
+    async function createStaffUser() {
+      const payload = {
+        username: document.getElementById("newStaffUser").value.trim(),
+        password: document.getElementById("newStaffPass").value,
+        full_name: document.getElementById("newStaffName").value.trim(),
+        branch: document.getElementById("newStaffBranch").value.trim(),
+        role: document.getElementById("newStaffRole").value
+      };
+      const { ok, data } = await apiFetch("/api/users", { method: "POST", body: JSON.stringify(payload) });
+      if (ok) {
+        document.getElementById("newStaffUser").value = "";
+        document.getElementById("newStaffName").value = "";
+        await loadStaffList();
+      } else {
+        alert(data.error || "Hata");
+      }
+    }
+
+    async function deleteStaff(uid) {
+      const { ok, data } = await apiFetch(`/api/users/${uid}`, { method: "DELETE" });
+      if (ok) await loadStaffList();
+      else alert(data.error || "Silinemedi");
+    }
+
+    function openPasswordModal() {
+      document.getElementById("oldPassInput").value = "";
+      document.getElementById("newPassInput").value = "";
+      document.getElementById("passModal").classList.add("open");
+    }
+
+    async function submitPasswordChange() {
+      const old_password = document.getElementById("oldPassInput").value;
+      const new_password = document.getElementById("newPassInput").value;
+      const { ok, data } = await apiFetch("/api/auth/change-password", {
+        method: "POST",
+        body: JSON.stringify({ old_password, new_password })
+      });
+      if (ok) {
+        closeModal("passModal");
+        alert(lang === "ar" ? "تم تغيير كلمة المرور بنجاح" : "Şifre güncellendi.");
+      } else {
+        alert(data.error || "Hata");
+      }
+    }
+
+    function switchTab(tab) {
+      ["servis", "raporlar", "ayarlar", "hakkinda"].forEach((tName) => {
+        document.getElementById(`tab-${tName}`).style.display = tName === tab ? "block" : "none";
+      });
+      document.querySelectorAll(".nav-tab").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+      });
+      if (tab === "raporlar") renderReports();
+      if (tab === "ayarlar") loadStaffList();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // Boot
+    (async function init() {
+      applyTranslations();
+      if (token) {
+        const { ok, data } = await apiFetch("/api/auth/me");
+        if (ok && data.user) {
+          currentUser = data.user;
+          await enterApp();
+          return;
+        }
+      }
+      document.getElementById("loginScreen").style.display = "flex";
+    })();
+  </script>
+</body>
+</html>
