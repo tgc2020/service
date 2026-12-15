@@ -1,0 +1,14 @@
+{
+  "name": "teknik-servis-cloudflare",
+  "version": "1.0.0",
+  "description": "Full-Stack Technical Service & Repair Management System on Cloudflare Workers + D1",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute teknik-servis-db --remote --file=./schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
