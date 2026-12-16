@@ -112,7 +112,7 @@ async function ensureDatabase(db) {
   const settingsCount = await db.prepare("SELECT COUNT(*) as cnt FROM settings").first();
   if (!settingsCount || settingsCount.cnt === 0) {
     const defaultSettings = [
-      ["company_name", "Elektrofoni Teknik Servis"],
+      ["company_name", "TGC Teknik Servis"],
       ["company_phone", "0850 300 00 00"],
       ["company_address", "Osmangazi / Bursa, Türkiye"],
       ["tax_office", "Osmangazi V.D."],
