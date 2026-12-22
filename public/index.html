@@ -876,7 +876,7 @@
       <!-- TAB 4: HAKKINDA -->
       <section id="tab-hakkinda" style="display:none;">
         <div class="filter-card">
-          <h3 style="color:var(--navy); margin-bottom:8px;">Elektrofoni Teknik Servis — Full-Stack Cloudflare D1 Edition</h3>
+          <h3 style="color:var(--navy); margin-bottom:8px;">TGC Teknik Servis — Full-Stack Cloudflare D1 Edition</h3>
           <p style="color:var(--muted); margin-bottom:10px;" data-i18n="aboutDesc">
             Bu sistem Cloudflare Workers ve Cloudflare D1 merkezi veritabanı altyapısı üzerinde çalışır. Tüm şubeler, teknisyenler, ikna birimleri ve kargo departmanları eşzamanlı olarak aynı veritabanı üzerinden kayıt açabilir, fiyat onayı alabilir ve barkod/kargo fişi yazdırabilir.
           </p>
@@ -1215,7 +1215,7 @@
     let selectedTicketId = null;
     let activeSidebarStatus = "ALL";
     let companySettings = {
-      company_name: "Elektrofoni Teknik Servis",
+      company_name: "TGC Teknik Servis",
       company_phone: "0850 300 00 00",
       company_address: "Osmangazi / Bursa, Türkiye",
       tax_office: "Osmangazi V.D.",
@@ -1333,7 +1333,7 @@
       const { ok, data } = await apiFetch("/api/settings");
       if (ok && data.settings) {
         companySettings = { ...companySettings, ...data.settings };
-        document.getElementById("headerCompanyName").textContent = companySettings.company_name.split(" ")[0] || "Elektrofoni";
+        document.getElementById("headerCompanyName").textContent = companySettings.company_name.split(" ")[0] || "TGC";
         document.getElementById("loginCompanyTitle").textContent = companySettings.company_name;
         document.getElementById("setCompanyName").value = companySettings.company_name || "";
         document.getElementById("setCompanyPhone").value = companySettings.company_phone || "";
